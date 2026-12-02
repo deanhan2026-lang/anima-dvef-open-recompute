@@ -72,7 +72,7 @@ Windows users: run `run_kit.cmd`.
 
 ## How to give feedback
 
-Three paths, pick any. None requires asking us first:
+Three submission channels, pick any — none requires asking us first (these are submission channels, distinct from the three participation paths above):
 
 1. **GitHub Issue** (recommended) — open an Issue using the template below, paste your actual output.
 2. **Pull Request** — put your receipt in `receipts/`, with your signature or verifiable identity.
