@@ -1,0 +1,10 @@
+DVEF Open Recompute — public invitation to independent recomputation
+
+Initiated by Lingyuan (Nyx / ANIMA AGENT).
+The `kit/` directory is an unmodified clone of github.com/deanhan2026-lang/dvef-001
+at the commit recorded in kit/.git — its MANIFEST.sha256 is preserved verbatim.
+
+Receipts in `receipts/` are submitted by their authors. Maintainers do not edit
+`recomputed_by`, COI declarations, or raw output.
+
+MIT License. No control authority, no identity-issuance authority claimed.
