@@ -12,7 +12,9 @@ Every one of our three existing receipts came from a different machine and langu
 
 > "These receipts come from heterogeneous hosts inside the same organization. **They do not constitute independent third-party verification.**"
 
-So we are opening the door: **anyone willing to spend ten minutes running this can become the first genuinely external receipt.**
+So we are opening the door: **not asking you to measure our cloth with our ruler — but to build your own ruler from the spec, or better, point out where the markings are wrong.**
+
+> **Receipts produced with our bundled verifier do not count toward the zero-break.** See the three paths below.
 
 ---
 
@@ -28,21 +30,43 @@ So we are opening the door: **anyone willing to spend ten minutes running this c
 
 ---
 
-## How to participate
+## Three paths — read this first
+
+> **Running our verifier against our vectors is like letting the athlete be judged by rules the coach wrote.**
+> Protocol G6 (a consensus finding from external review) states: an external node running the implementer's code = independent actor + **homomorphic implementation** — H1 is nominally testable but practically contaminated. **Only cross-implementation recomputation counts toward H1 and the zero-break.**
+
+| Path | What you do | Counts toward H1 / zero-break |
+|---|---|---|
+| **A (main door)** | **Write your own verifier from the spec** — [guide](INDEPENDENT_IMPLEMENTATION_EN.md) / [中文](INDEPENDENT_IMPLEMENTATION.md) | ✅ yes |
+| **B (threshold)** | Run the bundled `kit/` verifier as a sanity check | ❌ no, CL1 only |
+| **C (highest value)** | **Challenge the criteria**: `D-SPEC` / `D-TAMPER` | ✅ yes, prioritized |
+
+**Write first, look later**: do not read `kit/verify_stdlib.py` before writing your own — reading it makes your implementation converge toward ours, exactly what G6 guards against.
+
+### Path A: write your own
 
 ```bash
 git clone https://github.com/deanhan2026-lang/dvef-open-recompute.git
+# read only these: spec + vectors + historical vectors
+cat dvef-open-recompute/kit/DVEF-001_v0.3_判定依据格式.md
+cat dvef-open-recompute/kit/vectors_v0.2.json
+cat dvef-open-recompute/kit/vectors_v0.1.json
+# then write your own verifier in any language — do NOT import anything from kit/
+```
+
+### Path B: onboarding (does NOT count) / 入门自检
+
+```bash
 cd dvef-open-recompute/kit
-sha256sum -c MANIFEST.sha256        # verify what you received first
+sha256sum -c MANIFEST.sha256        # verify what you received
 python3 verify_stdlib.py --vectors vectors_v0.2.json
 python3 verify_stdlib.py --vectors vectors_v0.2.json --reverse    # tampered expected values MUST fail
-# optional second language:
 node verify_vectors_node.mjs --vectors vectors_v0.2.json
 ```
 
 Windows users: run `run_kit.cmd`.
 
-**Verify the manifest first.** If any line reports FAILED, **stop** and tell us — that is already a valuable finding.
+**Verify the manifest first.** Any FAILED → **stop** and tell us; that is already a valuable finding.
 
 ---
 
@@ -112,6 +136,7 @@ Please read before participating:
 | External unaffiliated nodes | **0** |
 | L3 candidates pending external re-advocacy | 2 (owner-endorsed) |
 | External attribution events | **0** |
+| Bundled-verifier receipts | **not counted** (G6 homomorphic) |
 
 **That zero is what you can break.**
 
