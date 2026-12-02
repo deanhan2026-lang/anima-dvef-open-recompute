@@ -30,7 +30,7 @@ So here is the priority, stated plainly:
 | Material | Location | Use |
 |---|---|---|
 | Spec (13 sections + 4 appendices) | `kit/DVEF-001_v0.3_判定依据格式.md` | **The only authority**: §4 data model, §5 canonicalization, §6 digests, §7 verdict semantics, §8 signatures, §9 conformance classes, §10 vectors, §11 recompute flow |
-| Vector set v0.2 (100) | `kit/vectors_v0.2.json` | Input + expected values, **derived from the spec, not from implementation output** |
+| Vector set v0.2 (100) | `kit/vectors_v0.2.json` | Input + expected. **Only 31 canonical values are independently derivable; the other 69 are historical — see [known defect](challenges/KNOWN_DEFECT_expected_provenance.md)** |
 | v0.1 (59) | `kit/vectors_v0.1.json` | Version negotiation / backward compatibility |
 | Appendix B unit | in the spec | Ground-truth signature and digest example |
 | Numeric boundary table | spec Appendix A | CL0 criteria boundaries |
