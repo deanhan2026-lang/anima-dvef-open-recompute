@@ -40,10 +40,10 @@ So we are opening the door: **anyone who spends ten minutes running this once ca
 git clone https://github.com/deanhan2026-lang/dvef-open-recompute.git
 cd dvef-open-recompute/kit
 sha256sum -c MANIFEST.sha256        # 先验你拿到的是原件 / verify what you received
-python3 verify_stdlib.py vectors_v0.2.json
-python3 verify_stdlib.py --reverse vectors_v0.2.json    # 反向测试：改坏期望必须失败
+python3 verify_stdlib.py --vectors vectors_v0.2.json
+python3 verify_stdlib.py --vectors vectors_v0.2.json --reverse    # 反向测试：改坏期望必须失败
 # 可选第二语言 / optional second language:
-node verify_vectors_node.mjs vectors_v0.2.json
+node verify_vectors_node.mjs --vectors vectors_v0.2.json
 ```
 
 Windows 用户：`run_kit.cmd` 一键跑完。Windows users: run `run_kit.cmd`.
