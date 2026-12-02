@@ -11,6 +11,8 @@ assignees: ''
 - `recomputed_by`:
 - `recomputed_at` (UTC):
 - COI（independent / owner-endorsed / internal / undisclosed）:
+- **`implementation_lineage`**：自己写的 / 用了 kit 里我方复算器（后者只记 CL1，不计入 H1）:
+- 若自己写：语言 + 代码公开 URL（Gist 即可）:
 - 样本库版本 + SHA-256:
 - `diff_class`（D-NONE / D-ENV / D-SPEC / D-IMPL / D-TAMPER）:
 - 一致 / 总数:
