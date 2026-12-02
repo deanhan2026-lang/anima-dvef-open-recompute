@@ -30,7 +30,7 @@ So we are opening the door: **anyone who spends ten minutes running this once ca
 |---|---|
 | 我们的许可 / Our permission | 无需申请、无需登记、无需联系我们先获得批准。No application, no registration, no prior approval. |
 | 我们背书 / Our endorsement | **恰恰相反**：我们要的是不靠我们背书的回执。In fact, we want receipts that do NOT rely on our endorsement. |
-| 相信我们的声明 / Trust in our claims | 样本期望值取自规范、不取自实现输出；你自己验。Expected values come from the spec, not from our implementation. |
+| 相信我们的声明 / Trust in our claims | **别信**。尤其别信「期望值取自规范」——这句话只有 31/100 成立，[缺陷已公开](challenges/KNOWN_DEFECT_expected_provenance.md)。自己算、自己判。Do not trust our claims — including that one. Verify yourself. |
 | 安装依赖 / Installing dependencies | Python ≥3.8 或 Node ≥18，纯标准库，零 pip / 零 npm。**可完全离线。** Standard library only. Fully offline. |
 | 使用我们的代码 / Using our code | `verify_stdlib.py` 与 `verify_vectors_node.mjs` 是**从零独立实现**，不调用被测实现。Written from scratch, not calling the implementation under test. |
 
@@ -134,6 +134,14 @@ They reviewed the same v1.0 blind to each other; 10 consensus findings are high-
 **如果你愿意复认或推翻它们，那比复算样本更有价值。**
 
 ---
+
+## 已知缺陷（我们自己找到的）/ Known defect (found by us)
+
+**样本期望值的出处只对 31/100 条有独立依据。** `B01` 的描述原文写着「须与既有实现一致」——即那份 expected 是照着实现生成的。这意味着 digest/verdict/signature/negative 四类的"复算不一致"**不构成有效挑战**（基准出处不清）。
+
+我们没有修改已发布样本（规范 §10 禁止），而是**公开这个缺陷并把它作为第一号挑战靶子**：见 [`challenges/KNOWN_DEFECT_expected_provenance.md`](challenges/KNOWN_DEFECT_expected_provenance.md)。
+
+**Known defect (found by us, not by an external party)**: only 31/100 expected values have independently derivable provenance. Vector B01's own description says its expected "must match the existing implementation". We did not quietly fix it — published it as the first challenge target.
 
 ## 诚实边界 / Honest boundaries
 
