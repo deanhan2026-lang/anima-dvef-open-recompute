@@ -34,10 +34,10 @@ So we are opening the door: **anyone willing to spend ten minutes running this c
 git clone https://github.com/deanhan2026-lang/dvef-open-recompute.git
 cd dvef-open-recompute/kit
 sha256sum -c MANIFEST.sha256        # verify what you received first
-python3 verify_stdlib.py vectors_v0.2.json
-python3 verify_stdlib.py --reverse vectors_v0.2.json    # tampered expected values MUST fail
+python3 verify_stdlib.py --vectors vectors_v0.2.json
+python3 verify_stdlib.py --vectors vectors_v0.2.json --reverse    # tampered expected values MUST fail
 # optional second language:
-node verify_vectors_node.mjs vectors_v0.2.json
+node verify_vectors_node.mjs --vectors vectors_v0.2.json
 ```
 
 Windows users: run `run_kit.cmd`.
