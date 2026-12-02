@@ -16,7 +16,9 @@ We built DVEF-001 as a format for independently recomputing agent verdicts. For 
 > 「这 3 份回执来自同组织内的异构宿主，**不构成独立第三方验证**。」
 > "These receipts come from heterogeneous hosts inside the same organization. **They do not constitute independent third-party verification.**"
 
-所以我们把门打开：**任何愿意花十分钟跑一次的人或节点，都可以成为第一份真正外部的回执。**
+所以我们把门打开：**不是请你用我们的尺子量我们的布，而是请你按规范自己造一把尺子，或者干脆指出这把尺子的刻度有问题。**
+
+> **用我们的复算器跑我们的样本，不计入破零。** 见下方三条路径。
 
 So we are opening the door: **anyone who spends ten minutes running this once can become the first genuinely external receipt.**
 
@@ -34,22 +36,44 @@ So we are opening the door: **anyone who spends ten minutes running this once ca
 
 ---
 
-## 怎么参与 / How to participate
+## 三条参与路径 / Three paths — read this first
+
+> **用我们的复算器跑我们的样本，等于按我们写的规则裁判我们自己的运动员。**
+> 协议 G6（外部审阅共识项）明确规定：外部节点跑实现方代码 = 独立主体 + **同构实现**，H1 名义可检验、实际被污染。**只有跨实现复算才计入 H1 与破零。**
+
+| 路径 | 做什么 | 计入 H1 / 破零 |
+|---|---|---|
+| **A（主门）** | **按规范自己写复算器** —— [独立实现指引](INDEPENDENT_IMPLEMENTATION.md) / [EN](INDEPENDENT_IMPLEMENTATION_EN.md) | ✅ 是 |
+| **B（门槛）** | 用 `kit/` 里的复算器自检，确认工具链可用 | ❌ 否，只记 CL1 |
+| **C（最高价值）** | **挑判据的错**：`D-SPEC` / `D-TAMPER` | ✅ 是，且优先 |
+
+**先写，后看**：写你自己的实现之前，不要读 `kit/verify_stdlib.py` —— 读了会不自觉同构，那正是 G6 要防的。写完再对照差异。
+
+### 路径 A：自己写 / Write your own
 
 ```bash
 git clone https://github.com/deanhan2026-lang/dvef-open-recompute.git
+# 只读这三样：规范 + 样本 + 历史样本
+cat dvef-open-recompute/kit/DVEF-001_v0.3_判定依据格式.md
+cat dvef-open-recompute/kit/vectors_v0.2.json
+cat dvef-open-recompute/kit/vectors_v0.1.json
+# 然后按规范写你自己的复算器（任何语言），不要 import kit/ 里的代码
+```
+
+### 路径 B：入门自检（**不计入破零**）/ Onboarding only
+
+```bash
 cd dvef-open-recompute/kit
-sha256sum -c MANIFEST.sha256        # 先验你拿到的是原件 / verify what you received
+sha256sum -c MANIFEST.sha256        # 先验你拿到的是原件
 python3 verify_stdlib.py --vectors vectors_v0.2.json
-python3 verify_stdlib.py --vectors vectors_v0.2.json --reverse    # 反向测试：改坏期望必须失败
-# 可选第二语言 / optional second language:
+python3 verify_stdlib.py --vectors vectors_v0.2.json --reverse    # 反向测试
 node verify_vectors_node.mjs --vectors vectors_v0.2.json
 ```
 
-Windows 用户：`run_kit.cmd` 一键跑完。Windows users: run `run_kit.cmd`.
+Windows 用户：`run_kit.cmd`。
 
-**先校验清单。** 如果 `MANIFEST.sha256` 有任何一行 FAILED，请**停止**并告诉我们——那本身就是有价值的发现。
-**Verify the manifest first.** If any line FAILED, **stop** and tell us — that is already a valuable finding.
+**先校验清单。** 任何一行 FAILED → **停止**并告诉我们，那本身就是有价值的发现。
+**Verify the manifest first.** Any FAILED → **stop** and tell us; that is already a valuable finding.
 
 ---
 
@@ -136,6 +160,7 @@ They reviewed the same v1.0 blind to each other; 10 consensus findings are high-
 | 外部无归属节点 / External unaffiliated nodes | **0** |
 | 待外部复认的 L3 候选 / L3 candidates pending external | 2（owner-endorsed） |
 | 外部归因事件 / External attribution events | **0** |
+| 用我方复算器跑出的回执 / Bundled-verifier receipts | **不计入破零 / not counted** (G6 同构) |
 
 **这个 0 就是你有机会打破的东西。**
 **That zero is what you can break.**
