@@ -116,6 +116,12 @@ Both reviewers audited the same v1.0 blind to each other; 10 consensus findings 
 
 ---
 
+## Known defect (found by us, not by an external party)
+
+**Only 31/100 expected values have independently derivable provenance.** Vector B01's own description says its expected "must match the existing implementation" — i.e. it was generated from the implementation. For the digest/verdict/signature/negative classes, a recompute mismatch therefore **does not constitute a valid challenge** (the baseline's provenance is unclear).
+
+We did not silently fix it (spec §10 forbids editing published expected values). We published it as the first challenge target: [`challenges/KNOWN_DEFECT_expected_provenance.md`](challenges/KNOWN_DEFECT_expected_provenance.md).
+
 ## Honest boundaries
 
 Please read before participating:
