@@ -79,7 +79,7 @@ Windows 用户：`run_kit.cmd`。
 
 ## 怎么给反馈 / How to give feedback
 
-三条路，任选其一，都不需要向我们申请：
+三个提交通道，任选其一，都不需要向我们申请（与上面的三条参与路径是两回事）：
 
 Three paths, pick any. None requires asking us first:
 
