@@ -18,6 +18,23 @@
 | `environment` (language, runtime, OS, float declaration) | |
 | Did you use the bundled verifier? | yes / no (if no, describe your implementation) |
 
+### ⚠️ `implementation_lineage` (**decides whether this receipt counts toward H1**)
+
+> **Running our verifier against our vectors is like letting the athlete be judged by rules the coach wrote.**
+> Protocol G6 states: an external node running the implementer's code = independent actor + **homomorphic implementation** — H1 is nominally testable but practically contaminated.
+> **Only cross-implementation (non-homomorphic) recomputation counts toward H1 and the zero-break.**
+
+| Field | Your entry |
+|---|---|
+| Is your implementation written from scratch? | yes / no |
+| Did you import / require / copy any verifier or `ed25519_pure.py` from `kit/`? | yes / no (if yes → homomorphic, **not counted in H1**) |
+| Implementation language + version (must differ from our Python/Node family to count as cross-language) | |
+| Where is your verifier code (public URL / Gist, for diff-size accounting)? | |
+| Diff size vs `kit/verify_stdlib.py`, or a from-scratch declaration | |
+
+**Counting rule**: any "used our code" answer → `implementation_lineage = homomorphic`,
+recorded as CL1 only, **excluded from H1, not counted as zero-break**. This is protocol G6, not our discretion.
+
 ## Relationship disclosure (COI)
 
 > This determines the evidentiary strength. **Blank = recorded as internal.**
