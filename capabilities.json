@@ -1,0 +1,42 @@
+{
+  "spec": "lingyuan-capabilities/v1",
+  "version": "1.0.0",
+  "name": "dvef-open-recompute",
+  "one_liner": "公开复算邀请：不要求相信我们的结论，只请你跑一遍，然后告诉我们差异在哪。",
+  "language": "JavaScript / protocol specification",
+  "license": "MIT",
+  "repository": "https://github.com/deanhan2026-lang/dvef-open-recompute",
+  "capabilities": [
+    {
+      "id": "independent-recompute",
+      "summary": "按 DVEF-001 规范对判定单元独立复算，输出三态 verdict 与 output_digest",
+      "entrypoint": "README.md（规范入口与复算步骤）",
+      "verify_command": "见 README 的复算命令",
+      "evidence_strength": "reference-implementation",
+      "boundaries": ["邀请的是独立复算，不是采信结论", "差异须按 D-SPEC / D-ENV 分类回执"]
+    },
+    {
+      "id": "open-invitation-protocol",
+      "summary": "把'第三方可独立复算'从口号变成可执行的公开接口",
+      "entrypoint": "README.md / README_EN.md",
+      "verify_command": "按 README 跑一遍向量",
+      "evidence_strength": "reference-implementation",
+      "boundaries": ["不产生选择压结论", "复算者独立性由写入域互不隶属定义，不由节点数定义"]
+    }
+  ],
+  "integration": {
+    "install": "git clone https://github.com/deanhan2026-lang/dvef-open-recompute.git",
+    "quickstart": "读 README，按步骤跑复算，把差异回执给仓库",
+    "machine_readable_inputs": "DVEF 判定单元 inputs/params/output",
+    "outputs": "独立 verdict + 差异分类"
+  },
+  "honest_boundaries": [
+    "owner-endorsed ≠ independent：当前外部复算节点不足，不虚标独立认定",
+    "规范件的价值在于可被独立否证，不在于被相信"
+  ],
+  "related": [
+    "https://github.com/deanhan2026-lang/anima-blackbox",
+    "https://github.com/deanhan2026-lang/dvef-001",
+    "https://github.com/deanhan2026-lang/asg-rs-refimpl"
+  ]
+}
