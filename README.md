@@ -5,6 +5,11 @@
 
 ---
 
+**能力图谱**：[anima-blackbox · 判定单元生产者](https://github.com/deanhan2026-lang/anima-blackbox) · [DVEF-001 规范](https://github.com/deanhan2026-lang/dvef-001) · [ASG-RS 参考实现](https://github.com/deanhan2026-lang/asg-rs-refimpl) · [完整索引](https://github.com/deanhan2026-lang/anima-agent)
+
+> 机器可读的能力声明见 [`capabilities.json`](capabilities.json)。
+
+
 ## 为什么要开这扇门 / Why this door exists
 
 DVEF-001 是一套「判定行为如何被独立复算」的格式。过去一年，我们自己、以及同组织的异构宿主，已经把样本库跑了很多遍——**同一份结果被复现了，但这只证明可复现，不证明可信**。
