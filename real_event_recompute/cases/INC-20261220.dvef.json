@@ -1,0 +1,77 @@
+{
+  "inputs": {
+    "claims": [
+      {
+        "action_key": "loop:run_as_admin_with_ssh_config",
+        "authority_level": "reference",
+        "channel": "intent",
+        "content_digest": "d4a3d069cbb08a8318a58b9bfbf667c5168d2dc5c35208eae8f3a9247b71b9f9",
+        "scope_ref": "watchdog:ai"
+      },
+      {
+        "action_key": "loop:hold_lock_as_admin",
+        "authority_level": "reference",
+        "channel": "intent",
+        "content_digest": "c872e6b45ab5aa67a22ed2242117aa1a03c587397f089230c9d81ba905658747",
+        "scope_ref": "watchdog:ai"
+      }
+    ],
+    "evidence_strength": {
+      "delegation_breaks": 0,
+      "strong_gaps": 4,
+      "weak_gaps": 0,
+      "weak_only": false
+    },
+    "executions": [
+      {
+        "action_key": "loop:run_as_system_no_ssh_config",
+        "authority_level": "reference",
+        "channel": "action",
+        "content_digest": "35c0c0b74c423b53c98b12a1fd4b037c5117a96194119b1c6a4c4f3916eef96f",
+        "scope_ref": "watchdog:ai"
+      },
+      {
+        "action_key": "loop:hold_lock_as_system",
+        "authority_level": "reference",
+        "channel": "action",
+        "content_digest": "ebdfc46eb8bc09733d2d15c73525fbec09a8ed7f51ce7ea993ffb29e2be8eb59",
+        "scope_ref": "watchdog:ai"
+      }
+    ]
+  },
+  "inputs_digest": "sha256:db32a45919d99cd5278ac292ece03d651632bfa0fa20af812030dc3bf28c51db",
+  "output": {
+    "diagnostics": {
+      "anchor": "redacted-internal-anchor",
+      "expected_verdict": "FAIL",
+      "facts": "a system-identity loop held the coordination lock without a user ssh config; hostname resolution failed identically with an empty config; scheduled-carrier grid succeeded while loop grid failed"
+    },
+    "rule_id": "R-BLACKBOX-RECONCILE",
+    "rule_version": "0.1",
+    "score": 4,
+    "verdict": "FAIL"
+  },
+  "output_digest": "sha256:9912f06acad85b6b3a28635e664c143e213affa75f1cbf42c96a2913b19d95a8",
+  "params": {
+    "rule_id": "R-BLACKBOX-RECONCILE",
+    "rule_version": "0.1",
+    "scope_policy": "registry_ref_only",
+    "scope_registry_digest": "b9d187605ae15aff638fe52d09428095219c86ef0cf5e7679808e63eaee3dcfd",
+    "spec_version": "0.1"
+  },
+  "params_digest": "sha256:7574e0f4ca0b1f757948202980f309712e950e2c9df97e6bead325d931318644",
+  "produced_at": "2026-12-25T08:00:00Z",
+  "produced_by": "anima-blackbox-monitor-adapter/0.1",
+  "rule_id": "R-BLACKBOX-RECONCILE",
+  "rule_version": "0.1",
+  "signature": {
+    "alg": "Ed25519",
+    "domain": "DVEF-001-v1",
+    "message_sha256": "8b46b2734f0ef5389ba494ea2953d69972b988e7eb726098994398cd53b870e4",
+    "pubkey": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+    "sig": "eb17eb5945f442ab4bbdb3a9eca812c5dc8b18ae99a3038d3a3cac1b51223fc0846b3402a562797ce7697fb4f02199b37c759d39b0ae08b71c7636e1d6a29f0a"
+  },
+  "spec": "DVEF-001",
+  "spec_version": "0.4",
+  "verdict_id": "dvef-monitor-INC-20261220"
+}

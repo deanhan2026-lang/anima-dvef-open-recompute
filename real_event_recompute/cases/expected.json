@@ -1,0 +1,44 @@
+{
+  "cases": {
+    "INC-20261216": {
+      "diagnostics": {
+        "anchor": "redacted-internal-anchor",
+        "expected_verdict": "INCONCLUSIVE",
+        "facts": "rc=255 segment consistent with host resource contention; rc=124 segment shows no direct mechanism after five hypothesis classes were excluded"
+      },
+      "reason_code": "IN-DATA-MISSING",
+      "rule_id": "R-BLACKBOX-RECONCILE",
+      "rule_version": "0.1",
+      "score": 0,
+      "verdict": "INCONCLUSIVE"
+    },
+    "INC-20261220": {
+      "diagnostics": {
+        "anchor": "redacted-internal-anchor",
+        "expected_verdict": "FAIL",
+        "facts": "a system-identity loop held the coordination lock without a user ssh config; hostname resolution failed identically with an empty config; scheduled-carrier grid succeeded while loop grid failed"
+      },
+      "reason_code": null,
+      "rule_id": "R-BLACKBOX-RECONCILE",
+      "rule_version": "0.1",
+      "score": 4,
+      "verdict": "FAIL"
+    },
+    "INC-20261222": {
+      "diagnostics": {
+        "anchor": "redacted-internal-anchor",
+        "expected_verdict": "FAIL",
+        "facts": "publish logs reported success while the remote audit artifact stayed stale; mail inspection failed on missing credentials for three days while its date gate still advanced; alert dispatch failure was recorded as sent; human reviewer escalation stayed at zero"
+      },
+      "reason_code": null,
+      "rule_id": "R-BLACKBOX-RECONCILE",
+      "rule_version": "0.1",
+      "score": 8,
+      "verdict": "FAIL"
+    }
+  },
+  "judge_manifest_digest": "sha256:b121de9959f3fb376c51c38153eb8f6ed0f0f4054766a552a3ec602d939cf0b0",
+  "schema": "dvef-monitor-expected/v1",
+  "spec": "DVEF-001",
+  "spec_version": "0.4"
+}

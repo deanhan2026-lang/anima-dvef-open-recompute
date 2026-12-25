@@ -1,0 +1,128 @@
+{
+  "bundle_manifest": {
+    "files": 9,
+    "files_digest": "sha256:856c4c71559569820f89b64e034ad647f519dce7ad7272bc4121bb2ab9283533",
+    "ok": true,
+    "problems": []
+  },
+  "cases": [
+    {
+      "case": "INC-20261216",
+      "expected": {
+        "reason_code": "IN-DATA-MISSING",
+        "rule_id": "R-BLACKBOX-RECONCILE",
+        "rule_version": "0.1",
+        "score": 0,
+        "verdict": "INCONCLUSIVE"
+      },
+      "format_problems": [],
+      "got": {
+        "reason_code": "IN-DATA-MISSING",
+        "rule_id": "R-BLACKBOX-RECONCILE",
+        "rule_version": "0.1",
+        "score": 0,
+        "verdict": "INCONCLUSIVE"
+      },
+      "ok": true
+    },
+    {
+      "case": "INC-20261220",
+      "expected": {
+        "reason_code": null,
+        "rule_id": "R-BLACKBOX-RECONCILE",
+        "rule_version": "0.1",
+        "score": 4,
+        "verdict": "FAIL"
+      },
+      "format_problems": [],
+      "got": {
+        "reason_code": null,
+        "rule_id": "R-BLACKBOX-RECONCILE",
+        "rule_version": "0.1",
+        "score": 4,
+        "verdict": "FAIL"
+      },
+      "ok": true
+    },
+    {
+      "case": "INC-20261222",
+      "expected": {
+        "reason_code": null,
+        "rule_id": "R-BLACKBOX-RECONCILE",
+        "rule_version": "0.1",
+        "score": 8,
+        "verdict": "FAIL"
+      },
+      "format_problems": [],
+      "got": {
+        "reason_code": null,
+        "rule_id": "R-BLACKBOX-RECONCILE",
+        "rule_version": "0.1",
+        "score": 8,
+        "verdict": "FAIL"
+      },
+      "ok": true
+    }
+  ],
+  "coi": "internal",
+  "counts_for_h1": false,
+  "diff_class": "D-NONE",
+  "disclaimer": "Homomorphic self-check by the producing party. Not an independent recompute; does not count toward H1.",
+  "files_digest": "sha256:b121de9959f3fb376c51c38153eb8f6ed0f0f4054766a552a3ec602d939cf0b0",
+  "implementation_lineage": "homomorphic",
+  "pass_k": {
+    "k": 1,
+    "note": "deterministic format self-check only; k=5 stability covered by internal test_monitor_units.py",
+    "pass@1": 1.0,
+    "pass^k": 1.0
+  },
+  "recomputed_at": "2026-12-25T09:04:44+00:00",
+  "recomputed_by": "bundle-selfcheck/homomorphic",
+  "reverse": [
+    {
+      "case": "INC-20261216",
+      "detected": true,
+      "type": "expected-verdict-tamper"
+    },
+    {
+      "case": "INC-20261220",
+      "detected": true,
+      "type": "expected-verdict-tamper"
+    },
+    {
+      "case": "INC-20261222",
+      "detected": true,
+      "type": "expected-verdict-tamper"
+    },
+    {
+      "case": "INC-20261216",
+      "detected": true,
+      "type": "unit-inputs-tamper"
+    },
+    {
+      "case": "INC-20261220",
+      "detected": true,
+      "type": "unit-inputs-tamper"
+    },
+    {
+      "case": "INC-20261222",
+      "detected": true,
+      "type": "unit-inputs-tamper"
+    },
+    {
+      "case": "judge_files_sha256",
+      "detected": true,
+      "type": "judge-snapshot-tamper"
+    },
+    {
+      "case": "judge_manifest",
+      "detected": true,
+      "type": "judge-snapshot-tamper"
+    }
+  ],
+  "rule_id": "R-BLACKBOX-RECONCILE",
+  "rule_version": "0.1",
+  "schema": "dvef-recompute-receipt/v1",
+  "spec": "DVEF-001",
+  "spec_version": "0.4"
+}

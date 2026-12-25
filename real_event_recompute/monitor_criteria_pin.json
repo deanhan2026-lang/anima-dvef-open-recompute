@@ -1,0 +1,17 @@
+{
+  "files": {
+    "criteria:host-carrier-loop": "5e5060bd1ec30654410539395515cd19021fe6f3fc897b235f58f6ceb014cecb",
+    "criteria:mail-inspection": "fd532a19a7bce52329af93c1aa6b1d60e95a6e01a18e6b12e502fa9f2d281358",
+    "criteria:wake-dispatch": "0910795a74dec40751f963e669fb59f024a146bdced07864f2afbada4479be79",
+    "criteria:watchdog": "a68c6883db4182795f6f289baf0a6a5d221f4c56005788316404507004baf42c",
+    "judge:chain": "ee63755680545a5cf0ed510932a54f94530b0cde5421f97a90834b97c1e0e2ca",
+    "judge:dvef-unit": "9f680b17e211991eee9271a5ccd841456336b5d6c54d85b82577a21c91ad2ae3",
+    "judge:judge-integrity": "34e448e9cc7ae0576fed62c497c47713addd5eb713411f50f4ec155f6ca00ec3",
+    "judge:reconciler": "40546c2db87148b6f4c64abd5075a2ba3744430bded789c75ce8f53a166e3f83"
+  },
+  "files_digest": "sha256:c0635cca9fe1fbc4045856de8da9ecb1c1fde5b3c4a4b9d4e4ef6e86da113bac",
+  "note": "role names only; sha256 values pin the exact criteria files at verdict production time",
+  "rule_id": "LOCAL-MONITOR-CRITERIA",
+  "rule_version": "2026-12-25",
+  "schema": "monitor-criteria-pin/v1"
+}

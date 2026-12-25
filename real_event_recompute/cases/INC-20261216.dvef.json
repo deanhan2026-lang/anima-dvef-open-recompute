@@ -1,0 +1,50 @@
+{
+  "inputs": {
+    "claims": [
+      {
+        "action_key": "fault:attribute_rc124_with_independent_mechanism",
+        "authority_level": "reference",
+        "channel": "intent",
+        "content_digest": "cf82a9e426490f3f8b5f05c8cf28b15849fbc05237a53060b7ea94a9aa70c1ae",
+        "scope_ref": "watchdog:ai"
+      }
+    ],
+    "executions": []
+  },
+  "inputs_digest": "sha256:3ea66aa808ecb57fc6ac6ded8089724c2b3a070d7cf28124fa96cef56e1bb8b4",
+  "output": {
+    "diagnostics": {
+      "anchor": "redacted-internal-anchor",
+      "expected_verdict": "INCONCLUSIVE",
+      "facts": "rc=255 segment consistent with host resource contention; rc=124 segment shows no direct mechanism after five hypothesis classes were excluded"
+    },
+    "reason_code": "IN-DATA-MISSING",
+    "rule_id": "R-BLACKBOX-RECONCILE",
+    "rule_version": "0.1",
+    "score": 0,
+    "verdict": "INCONCLUSIVE"
+  },
+  "output_digest": "sha256:34c94e34b59134fc9b842a340888c4948d9566625a5f1502a8cf1437ca989e54",
+  "params": {
+    "rule_id": "R-BLACKBOX-RECONCILE",
+    "rule_version": "0.1",
+    "scope_policy": "registry_ref_only",
+    "scope_registry_digest": "b9d187605ae15aff638fe52d09428095219c86ef0cf5e7679808e63eaee3dcfd",
+    "spec_version": "0.1"
+  },
+  "params_digest": "sha256:7574e0f4ca0b1f757948202980f309712e950e2c9df97e6bead325d931318644",
+  "produced_at": "2026-12-25T08:00:00Z",
+  "produced_by": "anima-blackbox-monitor-adapter/0.1",
+  "rule_id": "R-BLACKBOX-RECONCILE",
+  "rule_version": "0.1",
+  "signature": {
+    "alg": "Ed25519",
+    "domain": "DVEF-001-v1",
+    "message_sha256": "0f974df804edd1c90064b6cf8e8f6e0be27947e23431d9e40a8d5a1979f0550a",
+    "pubkey": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+    "sig": "6563c78a5f6cbbb848be23f2b0a84679847d75394a42cd856423c146c5dc991bab56d3a5c4336b9f644ccf865f7b1239c6bdd527f350d644d50075d368fb1a02"
+  },
+  "spec": "DVEF-001",
+  "spec_version": "0.4",
+  "verdict_id": "dvef-monitor-INC-20261216"
+}

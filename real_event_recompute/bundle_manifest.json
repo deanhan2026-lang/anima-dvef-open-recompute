@@ -1,0 +1,16 @@
+{
+  "files": {
+    "README.md": "7e1abee0ddee91089cb06a7c5a024e507004ab7fe2224006121c9fa43b66bd3c",
+    "cases/INC-20261216.dvef.json": "e2325afcfcb66a880ff3587eafb233f649de5861f2596646cdc8e2b33ab4eeae",
+    "cases/INC-20261220.dvef.json": "b23850ee3bb833a15570a79116d0ccbcbcd711eebbe6e80c7d8c9574c64d024d",
+    "cases/INC-20261222.dvef.json": "9f93c726bf34b0436dcf76357969c31c4644d4ffd0b33f631e270b3ebf44cab6",
+    "cases/expected.json": "d56353a545669be91f56df1a2a8dcf85d068f9f802801906b3e41ff05130e1f9",
+    "judge_files_sha256.json": "e9b42f7d5e376a734e748ca9213a6431467151063d3e19f6e8c30221e6752898",
+    "judge_manifest.json": "4458e80af8bcebb8e7be9669ad40928ba736617a911b22418d04d6fd33616ca8",
+    "monitor_criteria_pin.json": "4d42f4f114cbcd8f023961ed17cd807ae5e48e5d8bd4693d725fd93a9dbf354e",
+    "verify_bundle_stdlib.py": "b191e043d64deef7c2e7411daf0fee56023be88d635c99ace3c123253f298dd2"
+  },
+  "files_digest": "sha256:856c4c71559569820f89b64e034ad647f519dce7ad7272bc4121bb2ab9283533",
+  "note": "covers static bundle files; excludes itself and the mutable self-check receipt",
+  "schema": "dvef-bundle-manifest/v1"
+}

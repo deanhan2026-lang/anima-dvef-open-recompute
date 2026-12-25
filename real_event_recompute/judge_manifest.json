@@ -1,0 +1,15 @@
+{
+  "created_at": null,
+  "files": {
+    "chain.py": "ee63755680545a5cf0ed510932a54f94530b0cde5421f97a90834b97c1e0e2ca",
+    "dvef_unit.py": "9f680b17e211991eee9271a5ccd841456336b5d6c54d85b82577a21c91ad2ae3",
+    "judge_integrity.py": "34e448e9cc7ae0576fed62c497c47713addd5eb713411f50f4ec155f6ca00ec3",
+    "reconciler.py": "40546c2db87148b6f4c64abd5075a2ba3744430bded789c75ce8f53a166e3f83"
+  },
+  "files_digest": "sha256:b121de9959f3fb376c51c38153eb8f6ed0f0f4054766a552a3ec602d939cf0b0",
+  "rule_id": "R-BLACKBOX-RECONCILE",
+  "rule_version": "0.1",
+  "schema": "anima-judge-manifest/v1",
+  "spec": "DVEF-001",
+  "spec_version": "0.4"
+}
