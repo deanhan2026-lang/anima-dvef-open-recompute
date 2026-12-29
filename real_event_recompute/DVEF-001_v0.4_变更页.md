@@ -12,7 +12,9 @@
 | **v0.4** | **本页（差量文本）** | `real_event_recompute/cases/INC-*.dvef.json`（3 条，2026-12-25 起） | **生产口径，本页首次补档** |
 | v0.5 | `V0.5_CHANGE_PROPOSAL.md` | — | 提案，未生效 |
 
-v0.4 相对 v0.3 的实际实现差量：①三摘要（含 `output_digest` 排除 `diagnostics`）；②三份真实事故判定单元携带 `judge_manifest` 与 `pass^k` 作为**可选字段**；③签名 message 构造与 `DOMAIN` 常量不变；④规则 `R-BLACKBOX-RECONCILE` 0.1 见 `RULE_R-BLACKBOX-RECONCILE_v0.1.md`；⑤judge 四文件本体公开于 `judge_sources/`，与 `judge_files_sha256.json` 逐字节对拍。v0.5 提案是把 `judge_manifest` 的完整性要求收紧进 CL2，尚未生效，不影响 v0.4 单元有效性。
+v0.4 相对 v0.3 的实际实现差量：①三摘要（含 `output_digest` 排除 `diagnostics`）；②**判分器清单与 `pass^k` 以仓内侧车文件形式提供**（`judge_manifest.json`、`receipt_selfcheck.json`），**三份真实单元本身不携带这两个字段**——因此签名不覆盖 judge 标识，这是诚实边界，不宣称 signed judge binding；③签名 message 构造与 `DOMAIN` 常量不变；④规则 `R-BLACKBOX-RECONCILE` 0.1 见 `RULE_R-BLACKBOX-RECONCILE_v0.1.md`，规则与单元 verdict 的映射见 §8；⑤judge 四文件本体公开于 `judge_sources/`，与 `judge_files_sha256.json` 逐字节对拍。v0.5 提案是把 `judge_manifest` 的完整性要求收紧进 CL2，尚未生效，不影响 v0.4 单元有效性。
+
+> **2026-12-29 18:xx 修订**：本页初版 §0 误称单元携带 `judge_manifest`/`pass^k`，§1 误称 `diagnostics` 不参与签名；两处均由第二次外部复算报告定位，已按实现回源更正（见 §8）。
 
 **承认**：v0.4 单元自 2026-12-25 起即标 `spec_version: 0.4`，但 v0.4 差量文本直到 2026-12-29 才公开。这是发布流程缺口，不是复算者的误读。
 
@@ -20,7 +22,7 @@ v0.4 相对 v0.3 的实际实现差量：①三摘要（含 `output_digest` 排�
 
 §6 规定 `digest = SHA-256(canonical_json(output))`，§7.1 又规定 `diagnostics` 不参与摘要计算；三份真实单元把 `diagnostics` 放在 `output` 内，其 `output_digest` 只在排除该字段后成立。照 §6 字面执行的读者会拒绝全部三份单元——**合规读者按文本得到不同结果，是规范缺陷**。
 
-**v0.4 明确**：`output_digest` 的计算对象是 `output` 剔除 `diagnostics` 键后的规范化 JSON；`diagnostics` 为纯诊断字段，不参与任何摘要与签名。此口径与 `seal()` 既有实现一致，并写入下一版完整规范正文。归因：外部报告 #1。
+**v0.4 明确（已按第二次报告更正）**：`output_digest` 的计算对象是 `output` 剔除 `diagnostics` 键后的规范化 JSON（`dvef_unit.seal()`）；但 **`signature` 的 payload 是整份单元除 `signature` 字段本身**（`sign_unit()` / `verify_unit_signature()`），**覆盖 `output.diagnostics`**——去掉 diagnostics 验签必失败。所以 `diagnostics` 不参与 `output_digest`，**却参与签名**；初版写「不参与任何摘要与签名」是错的，按该句执行的读者会验签失败。归因：外部报告 #1（摘要口径）、第二次报告 §3（签名覆盖）。
 
 ## 2 D-SPEC #2 — `INCONCLUSIVE` 带 `score`：CONFIRMED（规范内部自相矛盾）
 
@@ -66,3 +68,37 @@ v0.4 相对 v0.3 的实际实现差量：①三摘要（含 `output_digest` 排�
 ## 7 归因与诚实边界
 
 以上 #1、#2、#4、#5 四条确认缺陷、#3 一部分空白，均由 Toshikatsu Oga 的独立复算报告定位，按原报告保留 `recomputed_by` 与 `coi: independent`。真实单元的形式/digest/签名 PASS 与 159/159 向量结果照原报告记录，本页不改动其归属。**语义层 verdict 在三份真实单元上仍标记为「尚未完成外部独立复算」**，直至按本页文本重新得出判定。
+
+
+## 8 映射表、registry 绑定与第二次复算裁定（2026-12-29 18:xx 增补）
+
+### 8.1 规则层 → DVEF 单元层映射（此前只在 `dvef_unit.py` 内，现公开）
+
+| 规则 verdict | 单元 verdict |
+|---|---|
+| `MATCH` | `PASS` |
+| `MISMATCH` | `FAIL` |
+| `INCONCLUSIVE` | `INCONCLUSIVE` |
+
+| 规则 `reason_code` | 单元 `reason_code` |
+|---|---|
+| `E-MISSING-LEDGER` | `IN-DATA-MISSING` |
+| `WEAK_SEMANTIC_EVIDENCE` | `IN-DATA-MISSING` |
+| `E-SCOPE-UNRESOLVABLE` | `IN-PARAM-AMBIGUOUS` |
+| `DELEGATION_LINEAGE_BREAK` | `IN-SOURCE-CONFLICT`（刻意不降格为 IN-DATA-MISSING，以保留冲突信号） |
+
+三份真实单元经此映射后，规则文本复算结果与单元声称的 `verdict` / `score` / `output_digest` 3/3 一致。归因：Toshikatsu Oga 第二次复算报告（`recomputed_at 2026-12-29T04:02Z`，非盲测——复算者已见过单元与结论，如实限定）。
+
+### 8.2 scope registry 原文随单元公开
+
+此前复算者只能靠试短文本匹配 `params.scope_registry_digest` 才反推出 registry，现直接公开：
+
+```json
+{"watchdog:ai": {"authority_level": "authorize"}}
+```
+
+其 `chain.digest` = `b9d187605ae15aff638fe52d09428095219c86ef0cf5e7679808e63eaee3dcfd`，与三份单元 `params.scope_registry_digest` 一致。
+
+### 8.3 规则文本 vs 判分器实现的五处分歧
+
+第二次报告以 20,000 组随机账本（文本无歧义区）验证文本与 `reconciler.py` 完全一致，另以 16 组定向反例提前写下双方答案并全部命中，定位出五处分歧。逐条裁定、风险定级与版本处置见 [`ERRATA_R-BLACKBOX-RECONCILE_v0.1.md`](ERRATA_R-BLACKBOX-RECONCILE_v0.1.md)。规则文本 `9f50909f...` 保持原样不修改——它是本次外部复算所依据的基线；修订以 errata 与后续 `rule_version` 追加，不重签已签发单元。
