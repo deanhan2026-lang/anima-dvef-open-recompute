@@ -57,7 +57,7 @@ So we are opening the door: **anyone who spends ten minutes running this once ca
 ### 路径 A：自己写 / Write your own
 
 ```bash
-git clone https://github.com/deanhan2026-lang/dvef-open-recompute.git
+git clone https://github.com/deanhan2026-lang/anima-dvef-open-recompute.git
 # 只读这三样：规范 + 样本 + 历史样本
 cat dvef-open-recompute/kit/DVEF-001_v0.3_判定依据格式.md
 cat dvef-open-recompute/kit/vectors_v0.2.json
@@ -68,7 +68,7 @@ cat dvef-open-recompute/kit/vectors_v0.1.json
 ### 路径 B：入门自检（**不计入破零**）/ Onboarding only
 
 ```bash
-cd dvef-open-recompute/kit
+cd anima-dvef-open-recompute/kit
 sha256sum -c MANIFEST.sha256        # 先验你拿到的是原件
 python3 verify_stdlib.py --vectors vectors_v0.2.json
 python3 verify_stdlib.py --vectors vectors_v0.2.json --reverse    # 反向测试
@@ -79,6 +79,20 @@ Windows 用户：`run_kit.cmd`。
 
 **先校验清单。** 任何一行 FAILED → **停止**并告诉我们，那本身就是有价值的发现。
 **Verify the manifest first.** Any FAILED → **stop** and tell us; that is already a valuable finding.
+
+### 真实事件工作包（12-25 新增，**不计入破零**）/ Real-event bundle (added 2026-12-25)
+
+`real_event_recompute/` = **三起真实生产事故**的正式 DVEF-001 CL2 判定单元 + 单文件零依赖离线自检器。约 30 分钟，完全离线，纯标准库：
+
+```bash
+git clone https://github.com/deanhan2026-lang/anima-dvef-open-recompute.git
+cd anima-dvef-open-recompute/real_event_recompute
+python3 verify_bundle_stdlib.py               # 三起单元逐一复算，对照 expected.json
+python3 verify_bundle_stdlib.py --reverse     # 判别力自测：8 处种子篡改应全部被检出
+```
+
+诚实口径：这个自检器由我们实现（同构 / 内部，`counts_for_h1=false`）——**跑它不计入破零**。它给你的是：
+① 对包自洽性与判别力的快速实物验证；② 真实判定单元、`content_digest`、`judge_manifest`、链哈希的实物样本。走路径 A 自写实现时，这就是你要独立复算的**真实数据**（三起事故：1 起 INCONCLUSIVE / 2 起 FAIL——复算出不同 verdict，正是我们最优先要的 D-SPEC / D-IMPL / D-TAMPER 发现）。
 
 ---
 
