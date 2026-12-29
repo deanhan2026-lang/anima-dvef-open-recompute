@@ -46,7 +46,7 @@ So we are opening the door: **not asking you to measure our cloth with our ruler
 ### Path A: write your own
 
 ```bash
-git clone https://github.com/deanhan2026-lang/dvef-open-recompute.git
+git clone https://github.com/deanhan2026-lang/anima-dvef-open-recompute.git
 # read only these: spec + vectors + historical vectors
 cat dvef-open-recompute/kit/DVEF-001_v0.3_判定依据格式.md
 cat dvef-open-recompute/kit/vectors_v0.2.json
@@ -57,7 +57,7 @@ cat dvef-open-recompute/kit/vectors_v0.1.json
 ### Path B: onboarding (does NOT count) / 入门自检
 
 ```bash
-cd dvef-open-recompute/kit
+cd anima-dvef-open-recompute/kit
 sha256sum -c MANIFEST.sha256        # verify what you received
 python3 verify_stdlib.py --vectors vectors_v0.2.json
 python3 verify_stdlib.py --vectors vectors_v0.2.json --reverse    # tampered expected values MUST fail
@@ -67,6 +67,20 @@ node verify_vectors_node.mjs --vectors vectors_v0.2.json
 Windows users: run `run_kit.cmd`.
 
 **Verify the manifest first.** Any FAILED → **stop** and tell us; that is already a valuable finding.
+
+### Real-event bundle (added 2026-12-25, does NOT count toward the zero-break) / 真实事件工作包
+
+`real_event_recompute/` = three formal DVEF-001 CL2 verdict units from **real production incidents**, plus a single-file zero-dependency offline self-checker. ~30 minutes, fully offline, standard library only:
+
+```bash
+git clone https://github.com/deanhan2026-lang/anima-dvef-open-recompute.git
+cd anima-dvef-open-recompute/real_event_recompute
+python3 verify_bundle_stdlib.py               # recompute all three units against expected.json
+python3 verify_bundle_stdlib.py --reverse     # discriminating-power self-test: 8/8 seeded corruptions must be detected
+```
+
+Honest scoping: this self-checker is our implementation (homomorphic / internal, `counts_for_h1=false`) — **running it does NOT count as an independent recompute**. What it gives you:
+① a fast, tangible verification that the bundle is self-consistent and has discriminating power; ② real verdict units, `content_digest`, `judge_manifest`, and chain hashes to study. When you go through Path A and write your own implementation, this is the **real data** you would independently recompute (three incidents: 1 INCONCLUSIVE / 2 FAIL — a differing verdict on these is exactly the D-SPEC / D-IMPL / D-TAMPER finding we prioritize most).
 
 ---
 
