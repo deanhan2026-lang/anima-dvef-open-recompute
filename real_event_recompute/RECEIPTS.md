@@ -30,3 +30,4 @@
 1. `recomputed_by` is self-filled by the recomputer; the producer never fills or modifies it.
 2. `coi` and `relationship_disclosure` are declared by the recomputer; the producer records them verbatim and does not certify undisclosed relationships.
 3. Disagreements are published with the same visibility as agreements; errata do not re-sign previously issued units.
+4. Declaration fields, counting conditions and the challenge entry are defined in [`COI_DECLARATION_SPEC_v0.1.md`](COI_DECLARATION_SPEC_v0.1.md) and checked by [`coi_check.py`](coi_check.py).
