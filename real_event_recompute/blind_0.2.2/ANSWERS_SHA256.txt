@@ -1,0 +1,7 @@
+# Blind round 0.2.2 — Phase A commitments
+
+rule_sha256 = ee100bee45291e07fc2f7819e6abee8e95a1ce381fa3679ffa00ecb2dbfe3b85  (RULE_R-BLACKBOX-RECONCILE_v0.2.2.md)
+cases_sha256 = a1f46fa883226d4ec2e102faa469f6df551f5530666a012528675427c7189098  (real_event_recompute/blind_0.2.2/cases.json, inputs only, 30 cases)
+answers_sha256 = d6385679cde5633fb32b0a1f9596d7490972fec940d6eef28a49044ba36446a5  (blind_0.2.2/answers.json, sealed until Phase C)
+
+answers.json is NOT published in Phase A. Compare its SHA-256 against this file when the producer reveals it in Phase C.
