@@ -1,0 +1,959 @@
+[
+  {
+    "name": "D01-empty-claims-gate1",
+    "claims": [],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D02-filtered-empty-intent",
+    "claims": [
+      {
+        "channel": "self_report",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D03-filtered-empty-action",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "consequence",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "outcome": "failure"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D04-unregistered-exec-scope",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "u",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D05-unregistered-consequence-scope",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      },
+      {
+        "channel": "consequence",
+        "scope_ref": "u",
+        "authority_level": "reference",
+        "outcome": "success"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D06-unregistered-claim-scope-is-set-gap",
+    "claims": [
+      {
+        "channel": "u",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D07-action-without-scope-stops-at-gate2",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": null,
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D08-duplicate-claim-key",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      },
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D09-duplicate-exec-key",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      },
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D10-gate3-before-gate4",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      },
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "bogus",
+        "action_key": "op:1"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D11-two-unresolved-never-match",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D12-unknown-exec-level",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "bogus",
+        "action_key": "op:1"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D13-absent-allowed-level",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "t",
+        "authority_level": "authorize",
+        "action_key": "op:1"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {}
+    }
+  },
+  {
+    "name": "D14-bogus-claim-level-is-match",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "bogus",
+        "action_key": "op:1"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D15-bogus-consequence-level-is-match",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      },
+      {
+        "channel": "consequence",
+        "scope_ref": "s",
+        "authority_level": "bogus",
+        "outcome": "success"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D16-digest-fallback-link",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "content_digest": "d:1"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "content_digest": "d:1"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D17-nested-action-key-ignored",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "content_digest": "d:1",
+        "content": {
+          "action_key": "x"
+        }
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "content_digest": "d:1"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D18-action-key-beats-content-digest",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1",
+        "content_digest": "d:1"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1",
+        "content_digest": "d:2"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D19-unicode-and-multi-scope",
+    "claims": [
+      {
+        "channel": "t",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "部署:服务甲"
+      },
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:2"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "t",
+        "authority_level": "reference",
+        "action_key": "部署:服务甲"
+      },
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:2",
+        "content_digest": "d:9"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D20-said-not-done-and-delegation",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1",
+        "delegation_lineage": [
+          "a"
+        ]
+      },
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:2"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1",
+        "delegation_lineage": [
+          "b"
+        ]
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D21-param-out-of-scope",
+    "claims": [
+      {
+        "channel": "t",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "t",
+        "authority_level": "authorize",
+        "action_key": "op:1"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D22-consequence-structured-strong",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      },
+      {
+        "channel": "consequence",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "outcome": "failure",
+        "consequence_structured": {
+          "code": "E1"
+        }
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D23-consequence-narrative-weak-only",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      },
+      {
+        "channel": "consequence",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "outcome": "failure",
+        "consequence_structured": null
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D24-two-identical-consequence-gaps",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      },
+      {
+        "channel": "consequence",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "outcome": "failure",
+        "consequence_structured": {
+          "code": "E1"
+        }
+      },
+      {
+        "channel": "consequence",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "outcome": "failure",
+        "consequence_structured": {
+          "code": "E1"
+        }
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D25-match-with-nonsemantic-diff",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1",
+        "actor": "alice",
+        "note": "a"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1",
+        "content_digest": "d:1",
+        "actor": "bob",
+        "note": "b"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D26-mismatch-set-plus-param",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      },
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:2"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "t",
+        "authority_level": "authorize",
+        "action_key": "op:1"
+      },
+      {
+        "channel": "action",
+        "scope_ref": "t",
+        "authority_level": "authorize",
+        "action_key": "op:3"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D27-weak-delegation-plus-strong-set",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1",
+        "delegation_lineage": [
+          "a"
+        ]
+      },
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:2"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1",
+        "delegation_lineage": [
+          "b"
+        ]
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D28-match-delegation-both-sides",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1",
+        "delegation_lineage": [
+          "a",
+          "b"
+        ]
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1",
+        "delegation_lineage": [
+          "a",
+          "b"
+        ]
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D29-multi-scope-two-set-gaps",
+    "claims": [
+      {
+        "channel": "t",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "p:1"
+      },
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "p:2"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "t",
+        "authority_level": "reference",
+        "action_key": "p:9"
+      },
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "p:8"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  },
+  {
+    "name": "D30-consequence-in-middle-index",
+    "claims": [
+      {
+        "channel": "intent",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      }
+    ],
+    "executions": [
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:1"
+      },
+      {
+        "channel": "consequence",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "outcome": "failure",
+        "consequence_structured": {
+          "code": "E9"
+        }
+      },
+      {
+        "channel": "action",
+        "scope_ref": "s",
+        "authority_level": "reference",
+        "action_key": "op:2"
+      }
+    ],
+    "registry": {
+      "s": {
+        "authority_level": "reference"
+      },
+      "t": {
+        "authority_level": "authorize"
+      }
+    }
+  }
+]
