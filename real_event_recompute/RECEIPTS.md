@@ -25,7 +25,7 @@
 ## Open items
 
 - **Closed**: the 16 counter-case commitment `78585db2...` was fulfilled by the first recomputer's `more_answers.json`; both independent readers compared all 16 field-by-field (**16/16** each on verdict fields and core gap fields).
-- **Open**: `RULE_R-BLACKBOX-RECONCILE_v0.2.2` candidate adds a uniform gap identity and `diagnostics_digest`. Both existing readers participated in the drafting discussion, so any recompute by them of v0.2.2 is **non-blind**; a new blind round requires fresh inputs-only cases, a sealed answer commitment, and a participant not involved in drafting.
+- **Open**: `RULE_R-BLACKBOX-RECONCILE_v0.2.2` (`ee100bee...`) adds a uniform gap identity and `diagnostics_digest`. Both existing readers participated in the drafting discussion, so any recompute by them of v0.2.2 is **non-blind**. A new blind round is now open in Phase A at `real_event_recompute/blind_0.2.2/`: **30 fresh inputs-only cases** (`cases.json` sha256 `a1f46fa883226d4ec2e102faa469f6df551f5530666a012528675427c7189098`, disjoint from the 22+16 earlier cases), sealed answer commitment `d6385679cde5633fb32b0a1f9596d7490972fec940d6eef28a49044ba36446a5`. Awaiting an external submission from a participant not involved in drafting; no invitation sent yet.
 - Targeted technical invitations issued on existing public threads for independent readers under their own attribution: [A2A #2586 comment 8206777438](https://github.com/a2aproject/A2A/issues/2586#issuecomment-8206777438), [A2A #2122 comment 8206778598](https://github.com/a2aproject/A2A/issues/2122#issuecomment-8206778598). No receipt has been returned from these invitations yet; invitations are not counted as external verification.
 
 ## Attribution rules
