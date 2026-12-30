@@ -1,0 +1,32 @@
+# Public recompute receipts ledger — R-BLACKBOX-RECONCILE
+
+> Maintained by the rule producer as an index of externally produced receipts and the producer's published rulings on text/implementation disagreements. This ledger is **not a certification, not an endorsement, and not a claim that any acceptance threshold has been met**. `recomputed_by` is filled by the recomputer only; the producer does not fill, edit, or re-sign third-party conclusions. Agreements and disagreements are published beside each other.
+
+## Immutable baselines (do not rewrite)
+
+| Artifact | SHA-256 |
+|---|---|
+| `RULE_R-BLACKBOX-RECONCILE_v0.1.md` | `9f50909f4bd5bc43017b39ea6170a2ee7199ed2c7a0e33f4187787c0007f7064` |
+| `RULE_R-BLACKBOX-RECONCILE_v0.2.0.md` | `bec2c5f9273bc934676f4889971f5923c1e1ad6633f1c7a1c86b61bf4304355c` |
+| `blind_0.2.0/cases.json` (22 inputs-only) | `bd6689631743894d72e3dad2d0569d53ab9fbcb922f4312b9cae70a57363e8d6` |
+| `blind_0.2.0/answers.json` (sealed in Phase A, revealed in Phase C) | `0b01643189890b00f5c35cf6272878d6dd6be38a9a75962559b982a111952013` |
+
+## Indexed interactions
+
+| Date | Recomputer / attribution | Rule / scope | Result | Finding class | Producer response |
+|---|---|---|---|---|---|
+| 2026-12-29 | Toshikatsu Oga, The HORIZONs Co., Ltd. (HORIZON SHIELD), Japan; `coi: independent`; Go 1.24 from scratch | v0.1 vectors (v0.2 100/100, v0.1 59/59, 341/341 tamper detections) | Vectors PASS; real-unit verdict not recomputable from public text | D-SPEC (5 items) | Published `RULE_R-BLACKBOX-RECONCILE_v0.1.md`; acknowledged missing rule text as producer gap; [issue #1 comment 8173060527](https://github.com/deanhan2026-lang/anima-dvef-open-recompute/issues/1#issuecomment-8173060527) |
+| 2026-12-29 | Same recomputer; self-declared `no blind test` | v0.1 rule text applied to three real-event units | verdict / score / output_digest **3/3 agreement** | D-SPEC (2 text inaccuracies in our v0.4 notes) | Corrected v0.4 text (`d99ae2f`), published `ERRATA_R-BLACKBOX-RECONCILE_v0.1.md` with 5 text-vs-implementation divergences; [issue #1 comment 8181818029](https://github.com/deanhan2026-lang/anima-dvef-open-recompute/issues/1#issuecomment-8181818029) |
+| 2026-12-29 | Same recomputer | 16 v0.1 regression cases supplied to producer | Producer's published v0.1 `reconciler.py` reproduced recomputer's judge column **16/16** | — | Archived under `regression/judge_cases_0.1.json` with attribution preserved |
+| 2026-12-30 | Same recomputer; from scratch Go reader written from v0.2.0 text only, judge files not opened | 22 inputs-only blind cases | **22/22 agreement** on verdict, score, reason_code, output_digest; core gap fields **22/22** after producer fixed its own `scope_ref` bug | D-SPEC (3 items) + producer implementation bug | Phase C unsealed `answers.json`; published `ERRATA_R-BLACKBOX-RECONCILE_v0.2.0.md`, `RULE_R-BLACKBOX-RECONCILE_v0.2.1.md`, and producer's 16 answers; [issue #1 comment 8206752065](https://github.com/deanhan2026-lang/anima-dvef-open-recompute/issues/1#issuecomment-8206752065) |
+
+## Open items
+
+- 16 further inputs-only counter-cases from the same recomputer: recomputer's answer commitment `78585db2904b4b97470292489bd82d124767c664eb881b7b893628a2fc8c714c`; producer answers published at `blind_0.2.0/our_answers_more_cases.json` (sha256 `5a76f3e2dfc81d722574d8d290cd6a89bc7bdf1a1a41b9a61f62dd8431b562b7`). Awaiting the recomputer's answer publication for field-by-field comparison.
+- Targeted technical invitations issued on existing public threads for independent readers under their own attribution: [A2A #2586 comment 8206777438](https://github.com/a2aproject/A2A/issues/2586#issuecomment-8206777438), [A2A #2122 comment 8206778598](https://github.com/a2aproject/A2A/issues/2122#issuecomment-8206778598). No receipt has been returned from these invitations yet; invitations are not counted as external verification.
+
+## Attribution rules
+
+1. `recomputed_by` is self-filled by the recomputer; the producer never fills or modifies it.
+2. `coi` and `relationship_disclosure` are declared by the recomputer; the producer records them verbatim and does not certify undisclosed relationships.
+3. Disagreements are published with the same visibility as agreements; errata do not re-sign previously issued units.
