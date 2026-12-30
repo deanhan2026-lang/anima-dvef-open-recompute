@@ -55,6 +55,20 @@
 > 因此标 `independent` 的可信度来自**你公开署名承担的社会成本**，不是来自我们的审查。
 > Credibility comes from the social cost of your public signature, not from our review.
 
+### Additional declaration fields (COI spec v0.1)
+
+> Full rules: [`COI_DECLARATION_SPEC_v0.1.md`](real_event_recompute/COI_DECLARATION_SPEC_v0.1.md). Offline checker: [`coi_check.py`](real_event_recompute/coi_check.py).
+
+| Field | Fill in |
+|---|---|
+| `relationship_disclosure` | Domain relationship (peer / neighbour / implementer / unrelated), prior collaboration, code lineage |
+| `commission` | `none` / `paid` / `in-kind` / `undisclosed` (`independent` requires `none`) |
+| `implementation_lineage` | `from_scratch` / `independent_review` / `derived_from:<url>` / `imported:<lib>` / `homomorphic` |
+| `evidence_trail` | Public code and full output URL, timestamp, rule-text and case-set version |
+| `blind_test` | `true` / `false` (if you saw the units or verdicts beforehand, record `false`) |
+
+A disputed `coi` claim is marked `coi: disputed` by the producer while a filed challenge is unresolved, and is not counted as independent by default.
+
 ## 复算结果 / Recompute result
 
 | 字段 | 你的填写 |
