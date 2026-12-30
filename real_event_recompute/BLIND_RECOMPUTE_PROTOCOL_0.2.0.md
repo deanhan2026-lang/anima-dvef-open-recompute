@@ -47,6 +47,7 @@ After an external submission (or after the announced observation window), the pr
 - `recomputed_by` is self-declared by the recomputer and is never filled in by the producer. Agreement is not endorsement; the producer does not claim that any project-level threshold has been met from a single blind round.
 - The denominator is always explicit: number of cases, number agreeing, number disagreeing, number inconclusive, and number of cases excluded for a declared reason.
 - A `D-SPEC` disagreement is a more valuable finding than a clean PASS and is treated as such.
+- Declaration fields and consistency checks for `coi`, `relationship_disclosure`, `commission`, and `implementation_lineage` follow [`COI_DECLARATION_SPEC_v0.1.md`](COI_DECLARATION_SPEC_v0.1.md).
 
 ## Regression corpus separation
 
