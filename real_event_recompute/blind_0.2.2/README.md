@@ -1,7 +1,7 @@
 # Blind round for `R-BLACKBOX-RECONCILE` 0.2.2
 
 > Phase A published 2026-12-30 by the rule producer. Rule text: [`RULE_R-BLACKBOX-RECONCILE_v0.2.2.md`](../RULE_R-BLACKBOX-RECONCILE_v0.2.2.md) (sha256 `ee100bee45291e07fc2f7819e6abee8e95a1ce381fa3679ffa00ecb2dbfe3b85`).
-> This is a **new** inputs-only case set (30 cases, D01–D30), disjoint from the 22-case 0.2.0 blind set and the 16 counter-cases.
+> This is a **revised** inputs-only case set (42 cases): D01–D30 corrected after the first reader's three case-construction findings (D06/D19/D21/D29 channel typos, missing `PARAM_OUT_OF_SCOPE` coverage, duplicate D20/D27), plus E01–E12 supplied by `ogasurfproject-jpg` (inputs only, verbatim, `further_cases_inputs.json` sha256 `eca0067ec17a37dddca00abd3442b5463eb22e4b31b33d502122d516e8c69dc4`). Disjoint from the 22-case 0.2.0 blind set and the 16 counter-cases. **The earlier 30-case commitments (`a1f46fa8...` / `d6385679...`) are superseded before any invitation was sent.**
 
 ## What to submit
 
