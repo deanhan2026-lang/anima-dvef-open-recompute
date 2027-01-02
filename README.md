@@ -96,6 +96,22 @@ python3 verify_bundle_stdlib.py --reverse     # 判别力自测：8 处种子篡
 
 ---
 
+### 只读逐字段核验器（2027-01-02 新增，**不计入破零**）/ Read-only field-by-field verifier
+
+已有两份答案需要逐字段对照时，用 [`real_event_recompute/verify/`](real_event_recompute/verify/)：
+
+```bash
+python3 real_event_recompute/verify/compare_answers.py --self-test
+python3 real_event_recompute/verify/compare_answers.py --a answers.json --b other_answers.json --json
+```
+
+也提供纯本地网页 `verify/index.html`（零网络请求、文件不上传）与按需 GitHub Action（`.github/workflows/verify-answers.yml`）。
+核心字段与 gap 七成员的统一规范化口径见 [`verify/README.md`](real_event_recompute/verify/README.md)（含交付前三问与诚实边界）。
+
+**边界**：它只比对已有答案，不重跑判定单元、不验证规则实现、不签发回执，**不计入 H1 或破零**。要主张独立复算，仍须按规则文本自写 reader（路径 A）。
+
+---
+
 ## 怎么给反馈 / How to give feedback
 
 三个提交通道，任选其一，都不需要向我们申请（与上面的三条参与路径是两回事）：
