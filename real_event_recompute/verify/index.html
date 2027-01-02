@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DVEF 逐字段核验器 · R-BLACKBOX-RECONCILE v0.2.2</title>
+<style>
+:root{--bg:#0e1117;--panel:#161b22;--line:#30363d;--fg:#e6edf3;--muted:#8b949e;--ok:#3fb950;--bad:#f85149;--warn:#d29922;--accent:#58a6ff}
+@media (prefers-color-scheme:light){:root{--bg:#fafbfc;--panel:#fff;--line:#d0d7de;--fg:#1f2328;--muted:#57606a;--ok:#1a7f37;--bad:#cf222e;--warn:#9a6700;--accent:#0969da}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:1.55rem;margin:0 0 6px}
+h2{font-size:1.05rem;margin:28px 0 10px}
+.sub{color:var(--muted);margin:0 0 18px}
+.banner{border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--panel);padding:12px 16px;border-radius:6px;font-size:.9rem;color:var(--muted);margin-bottom:22px}
+.banner strong{color:var(--fg)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.card label{display:block;font-weight:600;margin-bottom:8px}
+input[type=file]{width:100%;font-size:.88rem}
+.meta{color:var(--muted);font-size:.8rem;margin-top:8px;word-break:break-all}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0}
+button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:9px 18px;font-size:.95rem;font-weight:600;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.summary{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 18px;min-width:130px}
+.kpi .n{font-size:1.6rem;font-weight:700}
+.kpi .l{color:var(--muted);font-size:.8rem}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:8px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--panel)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.82rem}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;overflow:auto;max-height:280px}
+details{margin-top:16px}
+summary{cursor:pointer;color:var(--muted)}
+.err{color:var(--bad);font-weight:600}
+footer{margin-top:36px;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:14px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>DVEF 逐字段核验器</h1>
+<p class="sub">Rule <code>R-BLACKBOX-RECONCILE_v0.2.2</code> · 只读比对两份答案</p>
+
+<div class="banner">
+<strong>本地运行 · 零上传 · 零依赖。</strong> 两份 JSON 只在你自己的浏览器内存中读取，不发送到任何服务器。
+本工具<strong>只做逐字段比对</strong>，不重跑判定单元、不验证规则实现、不签发回执，
+<strong>不构成独立复算证据</strong>。与 <code>compare_answers.py</code> 共用同一规范化口径。
+</div>
+
+<div class="grid">
+<div class="card">
+<label for="fa">A · 基准答案 JSON</label>
+<input type="file" id="fa" accept=".json,application/json">
+<div class="meta" id="ma">选择答案数组（或含 answers 数组的对象）</div>
+</div>
+<div class="card">
+<label for="fb">B · 对照答案 JSON</label>
+<input type="file" id="fb" accept=".json,application/json">
+<div class="meta" id="mb">选择答案数组（或含 answers 数组的对象）</div>
+</div>
+</div>
+
+<div class="row">
+<button id="run">逐字段比对</button>
+<button id="dl" class="ghost" disabled>下载 JSON 报告</button>
+<span class="meta" id="status"></span>
+</div>
+
+<div id="out"></div>
+
+<details>
+<summary>规范化口径 / 与常见假分歧的处理</summary>
+<pre>核心字段：verdict, score, reason_code, output_digest, diagnostics_digest, gaps
+gap 七成员：type, subtype, strength, scope_ref, digest, ledger, event_index
+- reason_code: "" 与 null 等价
+- score: 数字字符串归一为整数
+- output_digest / diagnostics_digest: 小写裸 64-hex；剥除 "sha256:" 前缀并记格式说明
+- gaps: 每对象只取七成员，digest 仅做小写归一（短标签如 "3e3e"），按规范 JSON 排序
+- 非核心字段（如 evidence、recomputed_by、coi）单列为扩展说明，不产生核心分歧
+- 按 name 对齐；缺失/多余/重复 name 视为分歧
+退出/判据：0 分歧 = MATCH，否则 DIVERGENCE（CLI 退出码 0/1/2）</pre>
+</details>
+
+<footer>
+规则文本与公开回执：<a href="../RULE_R-BLACKBOX-RECONCILE_v0.2.2.md">v0.2.2 规则</a> ·
+<a href="../RECEIPTS.md">RECEIPTS.md</a> ·
+<a href="../blind_0.2.2/answers.json">v0.2.2 42 条已解封答案</a>。
+MIT License · 不索求署名，但请如实填写 <code>recomputed_by</code>。
+</footer>
+</div>
+
+<script>
+'use strict';
+const CORE = ['verdict','score','reason_code','output_digest','diagnostics_digest','gaps'];
+const GAP_MEMBERS = ['type','subtype','strength','scope_ref','digest','ledger','event_index'];
+const HEX64 = /^[0-9a-f]{64}$/;
+let lastReport = null;
+
+function canon(x){
+  if(x===null||typeof x!=='object') return JSON.stringify(x);
+  if(Array.isArray(x)) return '['+x.map(canon).join(',')+']';
+  const keys=Object.keys(x).sort();
+  return '{'+keys.map(k=>JSON.stringify(k)+':'+canon(x[k])).join(',')+'}';
+}
+function normDigest(v,field,notes){
+  if(typeof v!=='string') return v;
+  let s=v.trim().toLowerCase();
+  if(s.startsWith('sha256:')){notes.push(field+': stripped sha256: prefix');s=s.slice(7);}
+  if(!HEX64.test(s)) notes.push(field+': non-standard digest format');
+  return s;
+}
+function normGaps(raw,notes){
+  if(!Array.isArray(raw)){notes.push('gaps: non-list value');return raw;}
+  return raw.map((g,i)=>{
+    if(g===null||typeof g!=='object'){notes.push('gaps['+i+']: non-object');return g;}
+    const extra=Object.keys(g).filter(k=>!GAP_MEMBERS.includes(k)).sort();
+    if(extra.length) notes.push('gaps['+i+']: ignored extension members '+extra.join(','));
+    const o={};
+    for(const k of GAP_MEMBERS){
+      let v=g[k];
+      if(k==='digest'&&typeof v==='string') v=v.trim().toLowerCase();
+      o[k]=v;
+    }
+    return o;
+  }).sort((a,b)=>{const x=canon(a),y=canon(b);return x<y?-1:(x>y?1:0);});
+}
+function normalize(e,notes){
+  const core={};
+  for(const f of CORE){
+    let v=e[f];
+    if(f==='reason_code'&&v===''){v=null;notes.push('reason_code: normalized empty string to null');}
+    else if(f==='score'&&typeof v==='string'&&/^-?\d+$/.test(v.trim())){v=parseInt(v.trim(),10);notes.push('score: normalized numeric string to int');}
+    else if(f==='output_digest'||f==='diagnostics_digest') v=normDigest(v,f,notes);
+    else if(f==='gaps') v=normGaps(v,notes);
+    core[f]=v;
+  }
+  const extra=Object.keys(e).filter(k=>!CORE.includes(k)&&k!=='name').sort();
+  return {core:core,extra:extra};
+}
+function parseAnswers(text,label){
+  const data=JSON.parse(text);
+  const list=(data&&!Array.isArray(data)&&Array.isArray(data.answers))?data.answers:data;
+  if(!Array.isArray(list)) throw new Error(label+': expected a list of answer objects');
+  const by={},order=[];
+  for(let i=0;i<list.length;i++){
+    const e=list[i];
+    if(!e||typeof e!=='object'||typeof e.name!=='string') throw new Error(label+': entry '+i+' missing string name');
+    if(Object.prototype.hasOwnProperty.call(by,e.name)) throw new Error(label+': duplicate case name '+e.name);
+    by[e.name]=e;order.push(e.name);
+  }
+  return {by:by,order:order};
+}
+function compare(A,B){
+  const sa=new Set(A.order), sb=new Set(B.order);
+  const missing=[...sa].filter(n=>!sb.has(n)).sort();
+  const extra=[...sb].filter(n=>!sa.has(n)).sort();
+  const divergences=[],notes=[];
+  let aligned=0,agreements=0;
+  for(const name of A.order){
+    if(!Object.prototype.hasOwnProperty.call(B.by,name)) continue;
+    aligned++;
+    const na=[],nb=[];
+    const ra=normalize(A.by[name],na),rb=normalize(B.by[name],nb);
+    na.forEach(n=>notes.push(name+' [A]: '+n));
+    nb.forEach(n=>notes.push(name+' [B]: '+n));
+    if(ra.extra.length||rb.extra.length) notes.push(name+': non-core keys A=['+ra.extra.join(',')+'] B=['+rb.extra.join(',')+']');
+    const diffs={};
+    for(const f of CORE){
+      const x=canon(ra.core[f]),y=canon(rb.core[f]);
+      if(x!==y) diffs[f]={A:ra.core[f],B:rb.core[f]};
+    }
+    if(Object.keys(diffs).length) divergences.push({name:name,fields:diffs});
+    else agreements++;
+  }
+  return {
+    tool:'index.html',scope:'read-only field-by-field comparison; NOT a recomputation receipt',
+    rule_version:'R-BLACKBOX-RECONCILE_v0.2.2',core_fields:CORE,gap_members:GAP_MEMBERS,
+    a_cases:A.order.length,b_cases:B.order.length,aligned_cases:aligned,
+    agreements:agreements,divergences:divergences.length,
+    missing_in_b:missing,extra_in_b:extra,
+    verdict:(!divergences.length&&!missing.length&&!extra.length)?'MATCH':'DIVERGENCE',
+    divergence_details:divergences,format_and_extension_notes:notes
+  };
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function bind(id,meta){
+  document.getElementById(id).addEventListener('change',e=>{
+    const f=e.target.files[0];
+    document.getElementById(meta).textContent=f?(f.name+' · '+f.size+' B'):'选择答案数组（或含 answers 数组的对象）';
+  });
+}
+bind('fa','ma');bind('fb','mb');
+document.getElementById('run').addEventListener('click',async()=>{
+  const fa=document.getElementById('fa').files[0],fb=document.getElementById('fb').files[0];
+  const status=document.getElementById('status'),out=document.getElementById('out');
+  const dl=document.getElementById('dl');
+  if(!fa||!fb){status.textContent='请先选择两份 JSON';status.className='meta err';return;}
+  try{
+    const [ta,tb]=await Promise.all([fa.text(),fb.text()]);
+    const rep=compare(parseAnswers(ta,'A'),parseAnswers(tb,'B'));
+    lastReport=rep;dl.disabled=false;status.textContent='';status.className='meta';
+    const ok=rep.verdict==='MATCH';
+    let h='<div class="summary">';
+    h+='<div class="kpi"><div class="n '+(ok?'ok':'bad')+'">'+rep.verdict+'</div><div class="l">核心字段结论</div></div>';
+    h+='<div class="kpi"><div class="n">'+rep.aligned_cases+'</div><div class="l">按 name 对齐</div></div>';
+    h+='<div class="kpi"><div class="n ok">'+rep.agreements+'</div><div class="l">逐字段一致</div></div>';
+    h+='<div class="kpi"><div class="n '+(rep.divergences?'bad':'')+'">'+rep.divergences+'</div><div class="l">核心分歧</div></div>';
+    h+='<div class="kpi"><div class="n warn">'+rep.format_and_extension_notes.length+'</div><div class="l">格式/扩展说明</div></div></div>';
+    if(rep.missing_in_b.length||rep.extra_in_b.length){
+      h+='<p class="err">name 集合差异：A 独有 ['+esc(rep.missing_in_b.join(', '))+'] · B 独有 ['+esc(rep.extra_in_b.join(', '))+']</p>';
+    }
+    if(rep.divergence_details.length){
+      h+='<h2>逐字段分歧</h2><table><tr><th>case</th><th>field</th><th>A</th><th>B</th></tr>';
+      for(const d of rep.divergence_details) for(const f of Object.keys(d.fields).sort()){
+        h+='<tr><td>'+esc(d.name)+'</td><td><code>'+esc(f)+'</code></td><td><pre>'+esc(canon(d.fields[f].A))+'</pre></td><td><pre>'+esc(canon(d.fields[f].B))+'</pre></td></tr>';
+      }
+      h+='</table>';
+    }
+    if(rep.format_and_extension_notes.length){
+      h+='<details open><summary>格式与扩展字段说明（不构成核心分歧）</summary><pre>'+esc(rep.format_and_extension_notes.join('\n'))+'</pre></details>';
+    }
+    out.innerHTML=h;
+  }catch(err){
+    lastReport=null;dl.disabled=true;
+    status.textContent='输入错误：'+err.message;status.className='meta err';out.innerHTML='';
+  }
+});
+document.getElementById('dl').addEventListener('click',()=>{
+  if(!lastReport) return;
+  const blob=new Blob([JSON.stringify(lastReport,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='dvef_compare_report.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.url),1000);
+});
+</script>
+</body>
+</html>
