@@ -1,0 +1,81 @@
+name: verify-answers (read-only comparison)
+
+on:
+  workflow_dispatch:
+    inputs:
+      a_url:
+        description: 'Raw URL of reference answers JSON (githubusercontent only)'
+        required: true
+      b_url:
+        description: 'Raw URL of other answers JSON (githubusercontent only)'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    name: Field-by-field answer comparison
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch JSON inputs (data only; no external code is executed)
+        env:
+          A_URL: ${{ inputs.a_url }}
+          B_URL: ${{ inputs.b_url }}
+        run: |
+          python3 - <<'PY'
+          import os, urllib.request, urllib.parse, json, sys
+          allowed = {'raw.githubusercontent.com', 'gist.githubusercontent.com'}
+          for var, out in (('A_URL', 'a.json'), ('B_URL', 'b.json')):
+              url = os.environ[var].strip()
+              u = urllib.parse.urlparse(url)
+              if u.scheme != 'https' or u.hostname not in allowed:
+                  sys.exit('URL host must be raw.githubusercontent.com or gist.githubusercontent.com (https)')
+              with urllib.request.urlopen(url, timeout=30) as r:
+                  data = r.read(5 * 1024 * 1024 + 1)
+              if len(data) > 5 * 1024 * 1024:
+                  sys.exit('input exceeds 5 MiB limit')
+              json.loads(data.decode('utf-8'))  # validate JSON before saving
+              with open(out, 'wb') as f:
+                  f.write(data)
+              print(out, len(data), 'bytes')
+          PY
+
+      - name: Compare core fields
+        run: |
+          set +e
+          python3 real_event_recompute/verify/compare_answers.py --a a.json --b b.json --json > report.json
+          RC=$?
+          set -e
+          python3 - <<'PY'
+          import json, os
+          r = json.load(open('report.json', encoding='utf-8'))
+          lines = [
+              '## DVEF read-only answer comparison',
+              '',
+              '> Scope: field-by-field comparison only; NOT a recomputation receipt.',
+              '',
+              '- verdict: **%s**' % r['verdict'],
+              '- aligned: %d | agreements: %d | divergences: %d' % (r['aligned_cases'], r['agreements'], r['divergences']),
+              '- format/extension notes: %d' % len(r['format_and_extension_notes']),
+          ]
+          if r['missing_in_b'] or r['extra_in_b']:
+              lines.append('- missing_in_b: %s | extra_in_b: %s' % (r['missing_in_b'], r['extra_in_b']))
+          if r['divergence_details']:
+              lines.append('')
+              lines.append('| case | field |')
+              lines.append('|---|---|')
+              for d in r['divergence_details']:
+                  for f in sorted(d['fields']):
+                      lines.append('| %s | %s |' % (d['name'], f))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+              f.write('\n'.join(lines) + '\n')
+          PY
+          echo "comparison exit code: $RC"
+          test "$RC" -le 1
