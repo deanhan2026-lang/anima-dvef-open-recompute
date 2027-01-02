@@ -105,7 +105,7 @@ python3 real_event_recompute/verify/compare_answers.py --self-test
 python3 real_event_recompute/verify/compare_answers.py --a answers.json --b other_answers.json --json
 ```
 
-也提供纯本地网页 `verify/index.html`（零网络请求、文件不上传）与按需 GitHub Action（`.github/workflows/verify-answers.yml`）。
+也提供可直接打开的[公开网页版](https://deanhan2026-lang.github.io/anima-dvef-open-recompute/real_event_recompute/verify/)（`verify/index.html`，零网络请求、文件不上传）与按需 GitHub Action（`.github/workflows/verify-answers.yml`）。
 核心字段与 gap 七成员的统一规范化口径见 [`verify/README.md`](real_event_recompute/verify/README.md)（含交付前三问与诚实边界）。
 
 **边界**：它只比对已有答案，不重跑判定单元、不验证规则实现、不签发回执，**不计入 H1 或破零**。要主张独立复算，仍须按规则文本自写 reader（路径 A）。
